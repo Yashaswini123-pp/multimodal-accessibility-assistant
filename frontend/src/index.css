@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #050814;
+    color: #f8fafc;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* High Contrast Yellow on Black Theme */
+  html.contrast-yellow body {
+    background-color: #000000 !important;
+    color: #facc15 !important;
+  }
+
+  html.contrast-yellow * {
+    border-color: #facc15 !important;
+  }
+
+  html.contrast-yellow button,
+  html.contrast-yellow input,
+  html.contrast-yellow select {
+    background-color: #0a0a0a !important;
+    color: #facc15 !important;
+    border-color: #facc15 !important;
+  }
+
+  /* High Contrast White on Black Theme */
+  html.contrast-white body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  html.contrast-white * {
+    border-color: #ffffff !important;
+  }
+
+  html.contrast-white button,
+  html.contrast-white input,
+  html.contrast-white select {
+    background-color: #0a0a0a !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+  }
+
+  /* Font Scaling Modes */
+  html.text-scale-large {
+    font-size: 118%;
+  }
+
+  html.text-scale-xlarge {
+    font-size: 135%;
+  }
+}
+
+/* Accessible custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Utility to hide scrollbar on tablists while retaining keyboard scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
