@@ -1,0 +1,23 @@
+{
+  "name": "edge-ai",
+  "version": "0.1.0",
+  "description": "Member 2 Edge AI components for multimodal assistant",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "echo no lint configured"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "onnxruntime-web": "^1.16.1"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "typescript": "^5.4.5",
+    "vitest": "^1.2.0"
+  }
+}
