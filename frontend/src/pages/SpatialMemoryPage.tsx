@@ -1,3 +1,4 @@
+﻿import { ObservationMemory } from '../components/common/ObservationMemory';
 import React, { useState, useEffect } from 'react';
 import { Database, MapPin, Plus, Trash2, Info, Compass } from 'lucide-react';
 import { Card } from '../components/common/Card';
@@ -60,7 +61,7 @@ export const SpatialMemoryPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
+      <ObservationMemory /><p className="text-amber-400 text-sm">Manual anchors below use uncalibrated demo coordinates, not measured distances.</p>{/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900 border border-slate-800">
         <div>
           <h2 className="text-xl font-black text-white">Episodic Spatial Memory</h2>
@@ -217,3 +218,4 @@ export const SpatialMemoryPage: React.FC = () => {
     </div>
   );
 };
+
