@@ -1,3 +1,4 @@
+﻿import { ObservationMemory } from '../components/common/ObservationMemory';
 import React, { useState, useEffect } from 'react';
 import { Search, Volume2, Target, CheckCircle2, Navigation as NavIcon, MapPin, Sparkles } from 'lucide-react';
 import { Card } from '../components/common/Card';
@@ -237,7 +238,7 @@ export const FindMyItemsPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* Items Section */}
+      <ObservationMemory query={searchQuery} /><p className="text-amber-400 text-sm">Manual anchor coordinates below are uncalibrated. Do not use them for navigation.</p>{/* Items Section */}
       {isLoading ? (
         <div className="p-8 text-center text-slate-400">
           <div className="animate-spin w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full mx-auto mb-2" />
@@ -298,7 +299,7 @@ export const FindMyItemsPage: React.FC = () => {
                   </span>
 
                   <Button
-                    variant={isCurrentActive ? 'danger' : 'tactile'}
+                    variant={isCurrentActive ? 'danger' : 'tactile'} disabled={true}
                     size="sm"
                     onClick={() =>
                       isCurrentActive ? stopAcousticAiming() : startAcousticAiming(item)
@@ -316,7 +317,7 @@ export const FindMyItemsPage: React.FC = () => {
                         : `Start acoustic aiming guidance for ${item.name}`
                     }
                   >
-                    {isCurrentActive ? 'Stop Aiming' : 'Start Aiming'}
+                    'Aiming unavailable'
                   </Button>
                 </div>
               </div>
@@ -327,3 +328,4 @@ export const FindMyItemsPage: React.FC = () => {
     </div>
   );
 };
+

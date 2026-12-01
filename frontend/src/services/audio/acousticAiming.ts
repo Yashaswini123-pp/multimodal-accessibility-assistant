@@ -1,4 +1,4 @@
-import { AcousticAimingVector } from '../../types';
+﻿import { AcousticAimingVector } from '../../types';
 
 /**
  * Acoustic Aiming Guidance Audio Engine
@@ -132,7 +132,18 @@ export class AcousticAimingEngine {
     requestAnimationFrame(tick);
   }
 
-  private emitAimingPulse(vector: AcousticAimingVector): void {
+  public playLiveAimingCue(azimuth: number): void {
+    if (!this.isEnabled || !Number.isFinite(azimuth)) return;
+
+    const pan = Math.max(-1, Math.min(1, azimuth));
+
+    this.emitAimingPulse({
+      azimuth: pan,
+      isTargetLocked: Math.abs(pan) <= 0.15
+    });
+  }
+
+  private emitAimingPulse(vector: Pick<AcousticAimingVector, 'azimuth' | 'isTargetLocked'>): void {
     const ctx = this.initAudioContext();
     if (!ctx) return;
 
@@ -175,3 +186,4 @@ export class AcousticAimingEngine {
 }
 
 export const acousticAimingEngine = AcousticAimingEngine.getInstance();
+
